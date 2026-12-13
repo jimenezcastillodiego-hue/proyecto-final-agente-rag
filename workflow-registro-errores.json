@@ -1,0 +1,186 @@
+{
+  "name": "Proyecto final - Registro de errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ce110c5a-6354-43c0-997b-6a49a700aa29",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "597c0055-2a68-5b45-aa95-88b6f8c66f5e",
+              "name": "fecha",
+              "type": "string",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}"
+            },
+            {
+              "id": "c6c3c77c-ca9b-5903-9399-73a4fcbee58b",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $json.workflow.name }}"
+            },
+            {
+              "id": "d2fb9507-9e93-587c-8e04-8cd5135cb9ee",
+              "name": "nodo",
+              "type": "string",
+              "value": "={{ $json.execution.lastNodeExecuted }}"
+            },
+            {
+              "id": "ad6a5040-c1c6-54c9-8d03-aefce7e3724f",
+              "name": "mensaje",
+              "type": "string",
+              "value": "={{ $json.execution.error.message }}"
+            },
+            {
+              "id": "7df89367-8bd3-557a-998d-f81408e62586",
+              "name": "ejecucion",
+              "type": "string",
+              "value": "={{ $json.execution.url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d2337f0e-0c44-43be-b263-7793b17019b9",
+      "name": "Datos del error (Edit Fields)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1NtEOMjyj7N3HUP_Yq0HQ-NrNLSHuJ_MlrVZggQzfzxs"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Errores"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nodo",
+              "displayName": "nodo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mensaje",
+              "displayName": "mensaje",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ejecucion",
+              "displayName": "ejecucion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "f5c3e12b-b788-4966-82a8-b17a20d82904",
+      "name": "Registrar error en Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "JCREbAwY99b0JDUq",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Datos del error (Edit Fields)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos del error (Edit Fields)": {
+      "main": [
+        [
+          {
+            "node": "Registrar error en Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "abafb2b5-b03f-4b15-810b-ad2eaed93d82",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "37294622b029a8d6dfeba450e2aefbb2e8be2c653454523bf803e3f11efa2a5b"
+  },
+  "nodeGroups": [],
+  "id": "sJByAruCaq8GJYI8",
+  "tags": []
+}
